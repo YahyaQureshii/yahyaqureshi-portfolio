@@ -20,6 +20,9 @@ export function SiteHeader() {
 
   useEffect(() => setOpen(false), [pathname]);
 
+  // Pages with a dark top section need light header text until the bar gets its paper backdrop.
+  const onDark = !scrolled && (pathname === "/contact" || pathname === "/crevant");
+
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -34,6 +37,7 @@ export function SiteHeader() {
           className={cn(
             "mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-full px-3 py-2 transition-all duration-500 sm:pl-6 lg:grid-cols-[auto_1fr_auto]",
             scrolled ? "bg-background/80 shadow-soft ring-1 ring-foreground/5 backdrop-blur-xl" : "bg-transparent",
+            onDark && "text-ink-foreground",
           )}
         >
           <Link to="/" className="flex min-w-0 items-baseline gap-2 font-display text-lg font-bold tracking-tight">
@@ -48,7 +52,12 @@ export function SiteHeader() {
                 key={l.to}
                 to={l.to}
                 activeOptions={{ exact: l.to === "/" }}
-                className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-foreground data-[status=active]:text-background"
+                className={cn(
+                  "rounded-full px-3.5 py-2 text-sm transition-colors",
+                  onDark
+                    ? "text-ink-muted hover:text-ink-foreground data-[status=active]:bg-lime data-[status=active]:text-ink"
+                    : "text-muted-foreground hover:text-foreground data-[status=active]:bg-foreground data-[status=active]:text-background",
+                )}
               >
                 {l.label}
               </Link>
@@ -57,7 +66,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <Magnetic className="hidden sm:inline-flex">
-              <Link to="/contact" className={pillButton({ variant: "ink", size: "sm" })}>
+              <Link to="/contact" className={pillButton({ variant: onDark ? "lime" : "ink", size: "sm" })}>
                 Let's Work Together
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover/btn:rotate-45" />
               </Link>
@@ -66,7 +75,10 @@ export function SiteHeader() {
               type="button"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="grid h-11 w-11 place-items-center rounded-full border border-foreground/15 bg-card/70 backdrop-blur transition hover:bg-foreground hover:text-background lg:hidden"
+              className={cn(
+                "grid h-11 w-11 place-items-center rounded-full border backdrop-blur transition lg:hidden",
+                onDark ? "border-ink-border bg-ink-foreground/10" : "border-foreground/15 bg-card/70 hover:bg-foreground hover:text-background",
+              )}
             >
               <span className="flex flex-col gap-1.5">
                 <span className="block h-0.5 w-5 bg-current" />
