@@ -3,7 +3,9 @@ import { useMemo, useState } from "react";
 import { PageHero } from "@/components/site/PageHero";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
-import { PROJECTS } from "@/lib/site-data";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { LongformGrid, ThumbnailGrid } from "@/components/site/Showcase";
+import { ALL_LONGFORM, ALL_THUMBNAILS, PROJECTS } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Selected Work | Yahya Qureshi — Design, Video, AI & Branding";
@@ -76,6 +78,28 @@ function WorkPage() {
           {list.length === 0 ? <p className="text-center text-muted-foreground">No projects in this category yet.</p> : null}
         </div>
       </section>
+
+      {ALL_LONGFORM.length ? (
+        <section id="longform" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading eyebrow="Long-form" title={<>Long-form <span className="serif-accent font-normal">edits</span></>}>
+              Full podcast and interview episodes, cut for pacing, story and retention.
+            </SectionHeading>
+            <LongformGrid videos={ALL_LONGFORM} className="mt-14 md:grid-cols-2 lg:grid-cols-3" />
+          </div>
+        </section>
+      ) : null}
+
+      {ALL_THUMBNAILS.length ? (
+        <section id="thumbnails" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading eyebrow="Thumbnails" title={<>Thumbnail <span className="serif-accent font-normal">design</span></>}>
+              Click-worthy podcast thumbnails designed as a consistent series for each show.
+            </SectionHeading>
+            <ThumbnailGrid images={ALL_THUMBNAILS} className="mt-14 lg:grid-cols-3" />
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

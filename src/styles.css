@@ -69,40 +69,40 @@
 
 :root {
   --radius: 1rem;
-  /* Paper base, ink text, acid-lime accent */
-  --background: oklch(0.982 0.004 110);
-  --foreground: oklch(0.17 0.01 120);
+  /* Paper base, ink text, teal accent (#3ec2c6). The accent tokens keep the "lime" name. */
+  --background: oklch(0.982 0.004 200);
+  --foreground: oklch(0.17 0.01 200);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.17 0.01 120);
+  --card-foreground: oklch(0.17 0.01 200);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.17 0.01 120);
-  --primary: oklch(0.17 0.01 120);
-  --primary-foreground: oklch(0.98 0.004 110);
-  --secondary: oklch(0.945 0.008 110);
-  --secondary-foreground: oklch(0.17 0.01 120);
-  --muted: oklch(0.945 0.008 110);
-  --muted-foreground: oklch(0.48 0.012 120);
-  --accent: oklch(0.9 0.21 128);
-  --accent-foreground: oklch(0.17 0.01 120);
+  --popover-foreground: oklch(0.17 0.01 200);
+  --primary: oklch(0.17 0.01 200);
+  --primary-foreground: oklch(0.98 0.004 200);
+  --secondary: oklch(0.945 0.008 200);
+  --secondary-foreground: oklch(0.17 0.01 200);
+  --muted: oklch(0.945 0.008 200);
+  --muted-foreground: oklch(0.48 0.012 200);
+  --accent: oklch(0.746 0.111 198);
+  --accent-foreground: oklch(0.17 0.01 200);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.9 0.01 115);
-  --input: oklch(0.9 0.01 115);
-  --ring: oklch(0.75 0.19 128);
+  --border: oklch(0.9 0.01 200);
+  --input: oklch(0.9 0.01 200);
+  --ring: oklch(0.6 0.105 200);
 
-  --lime: oklch(0.9 0.21 128);
-  --lime-deep: oklch(0.72 0.2 132);
-  --ink: oklch(0.15 0.008 120);
-  --ink-foreground: oklch(0.97 0.006 110);
-  --ink-muted: oklch(0.68 0.01 115);
+  --lime: oklch(0.746 0.111 198);
+  --lime-deep: oklch(0.6 0.105 200);
+  --ink: oklch(0.15 0.008 200);
+  --ink-foreground: oklch(0.97 0.006 200);
+  --ink-muted: oklch(0.68 0.01 200);
   --ink-border: oklch(1 0 0 / 12%);
 
   --gradient-hero:
     radial-gradient(ellipse 70% 60% at 50% 30%, color-mix(in oklab, var(--lime) 85%, transparent), transparent 70%),
     linear-gradient(180deg, color-mix(in oklab, var(--lime) 55%, var(--background)) 0%, var(--background) 92%);
   --gradient-glow: radial-gradient(circle at center, color-mix(in oklab, var(--lime) 60%, transparent), transparent 65%);
-  --shadow-soft: 0 1px 2px oklch(0.17 0.01 120 / 6%), 0 12px 32px -12px oklch(0.17 0.01 120 / 18%);
-  --shadow-lift: 0 30px 60px -20px oklch(0.17 0.01 120 / 30%);
+  --shadow-soft: 0 1px 2px oklch(0.17 0.01 200 / 6%), 0 12px 32px -12px oklch(0.17 0.01 200 / 18%);
+  --shadow-lift: 0 30px 60px -20px oklch(0.17 0.01 200 / 30%);
   --shadow-lime: 0 18px 40px -14px color-mix(in oklab, var(--lime-deep) 70%, transparent);
 
   --chart-1: oklch(0.646 0.222 41.116);

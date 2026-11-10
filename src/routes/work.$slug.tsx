@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { pillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/Reveal";
+import { LongformGrid, ThumbnailGrid } from "@/components/site/Showcase";
 import { PROJECTS } from "@/lib/site-data";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -73,7 +74,13 @@ function CaseStudy() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
           <div className="overflow-hidden rounded-[2rem] shadow-lift">
-            <img src={project.image} alt={`${project.name} hero visual`} width={1600} height={1104} className="w-full object-cover" />
+            {project.imageFit === "contain" ? (
+              <div className="grid aspect-[16/9] place-items-center bg-ink p-8 md:aspect-[21/9]">
+                <img src={project.image} alt={`${project.name} logo`} width={800} height={800} className="h-full w-auto object-contain" />
+              </div>
+            ) : (
+              <img src={project.image} alt={`${project.name} hero visual`} width={1600} height={1104} className="w-full object-cover" />
+            )}
           </div>
         </Reveal>
       </div>
@@ -133,13 +140,25 @@ function CaseStudy() {
             </Reveal>
             <Reveal>
               <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
-                <p className="font-display text-sm font-medium text-muted-foreground">06 — Final Visuals</p>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <img src={project.image} alt={`${project.name} visual detail`} loading="lazy" width={1600} height={1104} className="aspect-square w-full rounded-3xl object-cover object-left" />
-                  <img src={project.image} alt={`${project.name} visual detail`} loading="lazy" width={1600} height={1104} className="aspect-square w-full rounded-3xl object-cover object-right" />
-                </div>
+                <p className="font-display text-sm font-medium text-muted-foreground">
+                  06 — {project.gallery?.length ? "Thumbnails" : "Final Visuals"}
+                </p>
+                {project.gallery?.length ? (
+                  <ThumbnailGrid images={project.gallery} />
+                ) : (
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <img src={project.image} alt={`${project.name} visual detail`} loading="lazy" width={1600} height={1104} className="aspect-square w-full rounded-3xl object-cover object-left" />
+                    <img src={project.image} alt={`${project.name} visual detail`} loading="lazy" width={1600} height={1104} className="aspect-square w-full rounded-3xl object-cover object-right" />
+                  </div>
+                )}
               </div>
             </Reveal>
+            {project.videos?.length ? (
+              <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
+                <p className="font-display text-sm font-medium text-muted-foreground">07 — Long-form edits</p>
+                <LongformGrid videos={project.videos} />
+              </div>
+            ) : null}
           </div>
         </div>
       </section>

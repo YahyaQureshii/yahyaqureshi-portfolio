@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
-import portrait from "@/assets/yahya-portrait.png";
+import profile from "@/assets/yahya-profile.webp.asset.json";
 import { pillButton } from "@/components/site/buttons";
 import { Magnetic } from "@/components/site/Magnetic";
 import { Marquee } from "@/components/site/Marquee";
@@ -74,11 +74,11 @@ function Index() {
           <div className="relative z-10 mx-auto -mt-[6vw] w-[min(560px,86vw)] lg:-mt-16">
             <div className="absolute inset-x-8 bottom-10 top-1/4 rounded-full bg-glow blur-2xl" />
             <img
-              src={portrait}
+              src={profile.url}
               alt="Portrait of Yahya Qureshi, Creative Technologist and founder of CREVANT"
-              width={1024}
-              height={1280}
-              className="relative w-full grayscale contrast-[1.05] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
+              width={800}
+              height={800}
+              className="relative w-full [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
             />
           </div>
 
