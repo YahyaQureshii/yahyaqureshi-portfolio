@@ -1,4 +1,19 @@
-import louisville from "@/assets/work-louisville-podcast.jpg";
+import louisvilleLogo from "@/assets/louisville-podcast-logo.webp.asset.json";
+import lpsThumb01 from "@/assets/thumbnails/01-nichole-podcast-ep1.webp.asset.json";
+import lpsThumb02 from "@/assets/thumbnails/02-610-ep6.webp.asset.json";
+import lpsThumb03 from "@/assets/thumbnails/03-thad-jay-avigdor.webp.asset.json";
+import lpsThumb04 from "@/assets/thumbnails/04-cam-thad-ep3.webp.asset.json";
+import lpsThumb05 from "@/assets/thumbnails/05-caleb-davis-ep1-part2.webp.asset.json";
+import lpsThumb06 from "@/assets/thumbnails/06-blake-noe-ep2.webp.asset.json";
+import lpsThumb07 from "@/assets/thumbnails/07-daniel-cobble-ep20.webp.asset.json";
+import lpsThumb08 from "@/assets/thumbnails/08-daniel-cobble-ep21.webp.asset.json";
+import lpsThumb09 from "@/assets/thumbnails/09-dream-keys.webp.asset.json";
+import lpsThumb10 from "@/assets/thumbnails/10-funding-father-ep12.webp.asset.json";
+import lpsThumb11 from "@/assets/thumbnails/11-margie-odm-ep2.webp.asset.json";
+import lpsThumb12 from "@/assets/thumbnails/12-claudia-ep36.webp.asset.json";
+import lpsThumb13 from "@/assets/thumbnails/13-claudia-ep37.webp.asset.json";
+import lpsThumb14 from "@/assets/thumbnails/14-live-healthy-ep31.webp.asset.json";
+import lpsThumb15 from "@/assets/thumbnails/15-caleb-davis-part2-aug28.webp.asset.json";
 import blindLabel from "@/assets/work-blind-label.jpg";
 import visionCore from "@/assets/work-vision-core.jpg";
 import rollzo from "@/assets/work-rollzo.jpg";
@@ -86,6 +101,33 @@ export const SERVICES: Service[] = [
   },
 ];
 
+export type GalleryImage = { src: string; alt: string };
+export type LongformVideo = { id: string; title: string; client: string };
+
+const LPS_THUMBNAILS: GalleryImage[] = [
+  { src: lpsThumb01.url, alt: "Louisville Podcast Studio thumbnail — Nichole podcast episode 1" },
+  { src: lpsThumb02.url, alt: "Louisville Podcast Studio thumbnail — 610 episode 6" },
+  { src: lpsThumb03.url, alt: "Louisville Podcast Studio thumbnail — Thad × Jay Avigdor" },
+  { src: lpsThumb04.url, alt: "Louisville Podcast Studio thumbnail — Cam × Thad episode 3" },
+  { src: lpsThumb05.url, alt: "Louisville Podcast Studio thumbnail — Caleb Davis episode 1, part 2" },
+  { src: lpsThumb06.url, alt: "Louisville Podcast Studio thumbnail — Blake Noe episode 2" },
+  { src: lpsThumb07.url, alt: "Louisville Podcast Studio thumbnail — Daniel Cobble episode 20" },
+  { src: lpsThumb08.url, alt: "Louisville Podcast Studio thumbnail — Daniel Cobble episode 21" },
+  { src: lpsThumb09.url, alt: "Louisville Podcast Studio thumbnail — Dream Keys" },
+  { src: lpsThumb10.url, alt: "Louisville Podcast Studio thumbnail — Funding Father episode 12" },
+  { src: lpsThumb11.url, alt: "Louisville Podcast Studio thumbnail — Margie ODM episode 2" },
+  { src: lpsThumb12.url, alt: "Louisville Podcast Studio thumbnail — Claudia episode 36" },
+  { src: lpsThumb13.url, alt: "Louisville Podcast Studio thumbnail — Claudia episode 37" },
+  { src: lpsThumb14.url, alt: "Louisville Podcast Studio thumbnail — Live Healthy episode 31" },
+  { src: lpsThumb15.url, alt: "Louisville Podcast Studio thumbnail — Caleb Davis part 2" },
+];
+
+const LPS_VIDEOS: LongformVideo[] = [
+  { id: "qJlBkHTQo0k", title: "FedEx Is Getting Into Business Lending (No Broker Needed)", client: "Louisville Podcast Studio" },
+  { id: "Nej4kgg3WAY", title: "Riley Engelberg: How Faith Changed Her Life and Lacrosse Journey", client: "Louisville Podcast Studio" },
+  { id: "A2ilae_DmvU", title: "Kyle Hume: How I Went Viral, Turned Down Labels, and Bet on Myself", client: "Louisville Podcast Studio" },
+];
+
 export type Project = {
   slug: string;
   name: string;
@@ -94,6 +136,12 @@ export type Project = {
   tags: string[];
   image: string;
   region: "International" | "Local";
+  /** "contain" shows the whole cover (e.g. a logo) on a dark backdrop instead of cropping it. */
+  imageFit?: "cover" | "contain";
+  /** Real work samples shown under "Final Visuals" on the case study page. */
+  gallery?: GalleryImage[];
+  /** Long-form YouTube edits embedded on the case study page. */
+  videos?: LongformVideo[];
   featured?: boolean;
   overview: string;
   challenge: string;
@@ -109,7 +157,10 @@ export const PROJECTS: Project[] = [
     category: "Video Editing + Thumbnail Design",
     description: "Podcast production across long-form episodes, short-form clips, social content and thumbnails for an international studio.",
     tags: ["Video", "Podcast", "Thumbnails"],
-    image: louisville,
+    image: louisvilleLogo.url,
+    imageFit: "contain",
+    gallery: LPS_THUMBNAILS,
+    videos: LPS_VIDEOS,
     region: "International",
     featured: true,
     overview: "Ongoing podcast video production for Louisville Podcast Studio, covering full episodes, short-form clips and the thumbnails that package them.",
@@ -374,3 +425,7 @@ export const NAV_LINKS = [
 export const SITE_TITLE = "Yahya Qureshi | Creative Technologist, Designer & AI Creative Specialist";
 export const SITE_DESCRIPTION =
   "Portfolio of Yahya Qureshi, Creative Technologist and founder of CREVANT specializing in graphic design, video editing, AI creatives, web development, motion graphics, branding, thumbnails, and social media.";
+
+/** Every thumbnail and long-form edit across projects, for the Work page showcases. */
+export const ALL_THUMBNAILS: GalleryImage[] = PROJECTS.flatMap((p) => p.gallery ?? []);
+export const ALL_LONGFORM: LongformVideo[] = PROJECTS.flatMap((p) => p.videos ?? []);
