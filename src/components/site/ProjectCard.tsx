@@ -42,7 +42,10 @@ export function ProjectCard({ project, index, size = "md", className }: Props) {
           loading="lazy"
           width={1600}
           height={1104}
-          className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]"
+          className={cn(
+            "h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]",
+            project.imageFit === "contain" ? "bg-ink object-contain p-10 md:p-14" : "object-cover",
+          )}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
 

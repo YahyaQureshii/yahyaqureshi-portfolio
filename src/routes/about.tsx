@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, GraduationCap } from "lucide-react";
-import portrait from "@/assets/yahya-portrait.png";
+import profile from "@/assets/yahya-profile.webp.asset.json";
 import { pillButton } from "@/components/site/buttons";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -49,12 +49,12 @@ function AboutPage() {
               <div className="absolute -left-3 -top-3 h-full w-full rotate-[-3deg] rounded-[2rem] bg-lime" />
               <div className="relative overflow-hidden rounded-[2rem] bg-secondary">
                 <img
-                  src={portrait}
+                  src={profile.url}
                   alt="Yahya Qureshi portrait"
-                  width={1024}
-                  height={1280}
+                  width={800}
+                  height={800}
                   loading="lazy"
-                  className="w-full grayscale"
+                  className="w-full"
                 />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-2xl bg-background/85 px-4 py-3 text-sm backdrop-blur">
                   <span className="font-semibold">Yahya Qureshi</span>
