@@ -33,3 +33,5 @@ use the editor.
 - All portfolio content (projects, services, clients, contact) lives in `src/lib/site-data.ts`; pages render from it so copy changes happen in one place.
 - Each top-level section (about, work, services, experience, crevant, contact) is its own route with its own head(); case studies render from `/work/$slug`.
 - Shared site chrome (header, footer CTA) is mounted in `src/routes/__root.tsx`; reusable sections live in `src/components/site/`.
+- The brand accent lives in the `--lime`/`--lime-deep` tokens in `src/styles.css`; change their values, not the names, so components keep working.
+- Real work samples (thumbnails, long-form YouTube edits) attach to a project via `gallery`/`videos` in `site-data.ts`; the Work page showcases aggregate them automatically.
