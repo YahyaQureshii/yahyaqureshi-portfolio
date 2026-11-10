@@ -67,9 +67,30 @@
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
 }
 
+--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
+  --animate-marquee-reverse: marquee-reverse var(--marquee-duration, 30s) linear infinite;
+  --animate-word-in: word-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+}
+
 :root {
   --radius: 1rem;
-  /* Paper base, ink text, acid-lime accent */
+  /* Paper base, ink text, teal accent (#3ec2c6). The accent tokens keep the "lime" name. */
   --background: oklch(0.982 0.004 110);
   --foreground: oklch(0.17 0.01 120);
   --card: oklch(1 0 0);
@@ -82,16 +103,16 @@
   --secondary-foreground: oklch(0.17 0.01 120);
   --muted: oklch(0.945 0.008 110);
   --muted-foreground: oklch(0.48 0.012 120);
-  --accent: oklch(0.9 0.21 128);
+  --accent: oklch(0.746 0.111 198);
   --accent-foreground: oklch(0.17 0.01 120);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.9 0.01 115);
   --input: oklch(0.9 0.01 115);
-  --ring: oklch(0.75 0.19 128);
+  --ring: oklch(0.6 0.105 200);
 
-  --lime: oklch(0.9 0.21 128);
-  --lime-deep: oklch(0.72 0.2 132);
+  --lime: oklch(0.746 0.111 198);
+  --lime-deep: oklch(0.6 0.105 200);
   --ink: oklch(0.15 0.008 120);
   --ink-foreground: oklch(0.97 0.006 110);
   --ink-muted: oklch(0.68 0.01 115);
