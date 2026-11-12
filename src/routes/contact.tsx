@@ -6,6 +6,14 @@ import { Magnetic } from "@/components/site/Magnetic";
 import { Reveal } from "@/components/site/Reveal";
 import { CONTACT, SERVICES } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
+
+// EmailJS public credentials (publishable, safe in browser code)
+const EMAILJS = {
+  serviceId: "service_wshamz5",
+  templateId: "template_kuoc8br",
+  publicKey: "NW8NcPGG-szgUfnQb",
+};
 
 const TITLE = "Contact Yahya Qureshi | Start a Creative Project";
 const DESC =
@@ -33,18 +41,42 @@ function ContactPage() {
   const [picked, setPicked] = useState<string[]>([]);
   const toggle = (s: string) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
-  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const name = String(fd.get("name") || "");
-    const email = String(fd.get("email") || "");
-    const message = String(fd.get("message") || "");
-    const subject = `New project enquiry${name ? ` from ${name}` : ""}`;
-    const lines = [`Name: ${name}`, `Email: ${email}`];
-    if (picked.length) lines.push(`Interested in: ${picked.join(", ")}`);
-    lines.push("", message);
-    const body = lines.join("\n");
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const name = String(fd.get("name") || "").trim();
+    const email = String(fd.get("email") || "").trim();
+    const message = String(fd.get("message") || "").trim();
+    const services = picked.join(", ") || "Not specified";
+    setStatus("sending");
+    try {
+      const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service_id: EMAILJS.serviceId,
+          template_id: EMAILJS.templateId,
+          user_id: EMAILJS.publicKey,
+          template_params: {
+            name, from_name: name, email, from_email: email, reply_to: email,
+            services, title: `New project enquiry from ${name}`,
+            message: `${message}\n\nInterested in: ${services}`,
+            time: new Date().toLocaleString(),
+          },
+        }),
+      });
+      if (!res.ok) throw new Error(await res.text());
+      setStatus("sent");
+      setPicked([]);
+      form.reset();
+      toast.success("Message sent! I'll get back to you soon.");
+    } catch {
+      setStatus("error");
+      toast.error("Couldn't send your message. Please try again or email me directly.");
+    }
   };
 
   const details = [
@@ -175,10 +207,16 @@ function ContactPage() {
                 className={cn(inputCls, "resize-none")}
                 aria-label="Project details"
               />
-              <button type="submit" className={pillButton({ variant: "lime", size: "lg", className: "w-full sm:w-auto" })}>
-                Send project brief <ArrowUpRight className="h-5 w-5" />
+              <button type="submit" disabled={status === "sending"} className={pillButton({ variant: "lime", size: "lg", className: "w-full sm:w-auto" })}>
+                {status === "sending" ? "Sending…" : "Send project brief"} <ArrowUpRight className="h-5 w-5" />
               </button>
-              <p className="text-xs text-ink-muted">This opens your email app with the brief ready to send.</p>
+              <p className="text-xs text-ink-muted" aria-live="polite">
+                {status === "sent"
+                  ? "Thanks! Your brief has been sent — I'll reply by email soon."
+                  : status === "error"
+                    ? `Something went wrong. You can also email me at ${CONTACT.email}.`
+                    : "Your brief goes straight to my inbox."}
+              </p>
             </form>
           </Reveal>
         </div>
