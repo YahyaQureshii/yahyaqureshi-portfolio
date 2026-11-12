@@ -15,6 +15,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { Toaster } from "@/components/ui/sonner";
 import { pillButton } from "@/components/site/buttons";
 import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site-data";
 
@@ -147,6 +148,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter showCta={pathname !== "/contact"} />
+      <Toaster position="bottom-center" />
     </QueryClientProvider>
   );
 }
