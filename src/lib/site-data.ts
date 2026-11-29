@@ -24,7 +24,20 @@ import lpsThumb12 from "@/assets/thumbnails/12-claudia-ep36.webp.asset.json";
 import lpsThumb13 from "@/assets/thumbnails/13-claudia-ep37.webp.asset.json";
 import lpsThumb14 from "@/assets/thumbnails/14-live-healthy-ep31.webp.asset.json";
 import lpsThumb15 from "@/assets/thumbnails/15-caleb-davis-part2-aug28.webp.asset.json";
-import visionCore from "@/assets/work-vision-core.jpg";
+import vcCover from "@/assets/vision-core/cover.webp.asset.json";
+import vcBrandIdentity from "@/assets/vision-core/brand-identity.webp.asset.json";
+import vcComparison01 from "@/assets/vision-core/comparison-01.webp.asset.json";
+import vcComparison02 from "@/assets/vision-core/comparison-02.webp.asset.json";
+import vcComparison03 from "@/assets/vision-core/comparison-03.webp.asset.json";
+import vcComparison04 from "@/assets/vision-core/comparison-04.webp.asset.json";
+import vcComparison05 from "@/assets/vision-core/comparison-05.webp.asset.json";
+import vcComparison06 from "@/assets/vision-core/comparison-06.webp.asset.json";
+import vcVertical01 from "@/assets/vision-core/vertical-01.webp.asset.json";
+import vcVertical02 from "@/assets/vision-core/vertical-02.webp.asset.json";
+import vcVertical03 from "@/assets/vision-core/vertical-03.webp.asset.json";
+import vcSocialProfile from "@/assets/vision-core/social-profile.webp.asset.json";
+import vcSocialReels from "@/assets/vision-core/social-reels.webp.asset.json";
+import vcSocialPosts from "@/assets/vision-core/social-posts.webp.asset.json";
 import rollzo from "@/assets/work-rollzo.jpg";
 import oravision from "@/assets/work-oravision.jpg";
 import scentInCity from "@/assets/work-scent-in-city.jpg";
@@ -110,7 +123,8 @@ export const SERVICES: Service[] = [
   },
 ];
 
-export type GalleryImage = { src: string; alt: string };
+export type GalleryImage = { src: string; alt: string; layout?: "board" };
+export type InstagramReel = { id: string; title: string; client: string; poster: string };
 export type ShortVideo = { id: string; title: string; client: string };
 export type LongformVideo = { id: string; title: string; client: string };
 
@@ -163,6 +177,35 @@ const BLC_BRANDING: GalleryImage[] = [
   { src: blcBrand04.url, alt: "Blind Label Cigar — 16:9 and 9:16 podcast background graphic" },
 ];
 
+const VC = "Vision Core Studio";
+const VC_THUMBNAILS: GalleryImage[] = [
+  { src: vcComparison01.url, alt: "Vision Core Studio — Not My Order, before and after", layout: "board" },
+  { src: vcComparison02.url, alt: "Vision Core Studio — IV Therapy, before and after", layout: "board" },
+  { src: vcComparison03.url, alt: "Vision Core Studio — The Secret to Consistent Leads, before and after", layout: "board" },
+  { src: vcComparison04.url, alt: "Vision Core Studio — AE Pro Reel Hacks, before and after", layout: "board" },
+  { src: vcComparison05.url, alt: "Vision Core Studio — Minecraft — New Worlds, before and after", layout: "board" },
+  { src: vcComparison06.url, alt: "Vision Core Studio — The AI Revolution, before and after", layout: "board" },
+  { src: vcVertical01.url, alt: "Vision Core Studio — 3 Golden Rules, vertical before and after", layout: "board" },
+  { src: vcVertical02.url, alt: "Vision Core Studio — Dominate Your Industry, vertical before and after", layout: "board" },
+  { src: vcVertical03.url, alt: "Vision Core Studio — Wealth Is Achievable, vertical before and after", layout: "board" },
+ ];
+const VC_BRANDING: GalleryImage[] = [
+  { src: vcBrandIdentity.url, alt: "Vision Core Studio — complete brand identity and logo creation process", layout: "board" },
+];
+const VC_SOCIAL: GalleryImage[] = [
+  { src: vcSocialProfile.url, alt: "Vision Core Studio — Instagram profile and overall grid", layout: "board" },
+  { src: vcSocialReels.url, alt: "Vision Core Studio — Instagram reels grid", layout: "board" },
+  { src: vcSocialPosts.url, alt: "Vision Core Studio — Instagram posts grid", layout: "board" },
+];
+const VC_REELS: InstagramReel[] = [
+  { id: "DfiyTn0B4me", title: "Vision Core Studio — reel 01", client: VC, poster: vcCover.url },
+  { id: "Da-gGs4Mw8g", title: "Vision Core Studio — reel 02", client: VC, poster: vcCover.url },
+  { id: "DbboNQ8ByYP", title: "Vision Core Studio — reel 03", client: VC, poster: vcCover.url },
+  { id: "DbbYklTp5bN", title: "Vision Core Studio — reel 04", client: VC, poster: vcCover.url },
+  { id: "Da5auMdOHd7", title: "Vision Core Studio — reel 05", client: VC, poster: vcCover.url },
+  { id: "Da5WzglB-9e", title: "Vision Core Studio — reel 06", client: VC, poster: vcCover.url },
+];
+
 export type Project = {
   slug: string;
   name: string;
@@ -181,6 +224,8 @@ export type Project = {
   shorts?: ShortVideo[];
   /** Branding boards and graphics shown on the case study page. */
   branding?: GalleryImage[];
+  social?: GalleryImage[];
+  instagramReels?: InstagramReel[];
   featured?: boolean;
   overview: string;
   challenge: string;
@@ -233,8 +278,13 @@ export const PROJECTS: Project[] = [
     name: "Vision Core Studio",
     category: "Video Editing + Graphic Design + Social Media Management",
     description: "A broad creative role spanning short-form and long-form edits, graphics, thumbnails and social media.",
-    tags: ["Video", "Social", "Design"],
-    image: visionCore,
+    tags: ["Video", "Social", "Design", "Branding", "Thumbnails"],
+    image: vcCover.url,
+    imageFit: "contain",
+    gallery: VC_THUMBNAILS,
+    branding: VC_BRANDING,
+    social: VC_SOCIAL,
+    instagramReels: VC_REELS,
     region: "International",
     featured: true,
     overview: "A multi-disciplinary role for Vision Core Studio covering video, design and social media execution.",
@@ -477,3 +527,6 @@ export const ALL_SHORTS: ShortVideo[] = PROJECTS.flatMap((p) => p.shorts ?? []);
 export const ALL_BRANDING: (GalleryImage & { project: string; slug: string })[] = PROJECTS.flatMap((p) =>
   (p.branding ?? []).map((b) => ({ ...b, project: p.name, slug: p.slug })),
 );
+
+export const ALL_SOCIAL: GalleryImage[] = PROJECTS.flatMap((p) => p.social ?? []);
+export const ALL_INSTAGRAM_REELS: InstagramReel[] = PROJECTS.flatMap((p) => p.instagramReels ?? []);
