@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { pillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/Reveal";
-import { LongformGrid, ThumbnailGrid } from "@/components/site/Showcase";
+import { BrandingGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
 import { PROJECTS } from "@/lib/site-data";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -157,6 +157,18 @@ function CaseStudy() {
               <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
                 <p className="font-display text-sm font-medium text-muted-foreground">07 — Long-form edits</p>
                 <LongformGrid videos={project.videos} />
+              </div>
+            ) : null}
+            {project.shorts?.length ? (
+              <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
+                <p className="font-display text-sm font-medium text-muted-foreground">Short-form edits</p>
+                <ShortsGrid videos={project.shorts} />
+              </div>
+            ) : null}
+            {project.branding?.length ? (
+              <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
+                <p className="font-display text-sm font-medium text-muted-foreground">Branding</p>
+                <BrandingGrid images={project.branding} />
               </div>
             ) : null}
           </div>

@@ -4,8 +4,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { LongformGrid, ThumbnailGrid } from "@/components/site/Showcase";
-import { ALL_LONGFORM, ALL_THUMBNAILS, PROJECTS } from "@/lib/site-data";
+import { BrandingGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
+import { ALL_BRANDING, ALL_LONGFORM, ALL_SHORTS, ALL_THUMBNAILS, PROJECTS } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Selected Work | Yahya Qureshi — Design, Video, AI & Branding";
@@ -90,6 +90,17 @@ function WorkPage() {
         </section>
       ) : null}
 
+      {ALL_SHORTS.length ? (
+        <section id="shortform" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading eyebrow="Short-form" title={<>Short-form <span className="serif-accent font-normal">edits</span></>}>
+              Vertical clips with hooks, captions and pacing built for Shorts, Reels and TikTok.
+            </SectionHeading>
+            <ShortsGrid videos={ALL_SHORTS} className="mt-14 lg:grid-cols-4" />
+          </div>
+        </section>
+      ) : null}
+
       {ALL_THUMBNAILS.length ? (
         <section id="thumbnails" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -97,6 +108,17 @@ function WorkPage() {
               Click-worthy podcast thumbnails designed as a consistent series for each show.
             </SectionHeading>
             <ThumbnailGrid images={ALL_THUMBNAILS} className="mt-14 lg:grid-cols-3" />
+          </div>
+        </section>
+      ) : null}
+
+      {ALL_BRANDING.length ? (
+        <section id="branding" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading eyebrow="Branding" title={<>Brand <span className="serif-accent font-normal">identity</span></>}>
+              Logos, palettes, mockups and show graphics that give each brand a recognisable look.
+            </SectionHeading>
+            <BrandingGrid images={ALL_BRANDING} className="mt-14" />
           </div>
         </section>
       ) : null}

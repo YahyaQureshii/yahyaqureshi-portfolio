@@ -1,6 +1,6 @@
 import { Play } from "lucide-react";
 import { useState } from "react";
-import type { GalleryImage, LongformVideo } from "@/lib/site-data";
+import type { GalleryImage, LongformVideo, ShortVideo } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
@@ -79,6 +79,67 @@ export function LongformGrid({ videos, className }: { videos: LongformVideo[]; c
       {videos.map((v, i) => (
         <Reveal key={v.id} delay={(i % 2) * 100}>
           <YouTubeEmbed video={v} />
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/** Vertical YouTube Shorts embed, loads the player only on click. */
+export function ShortEmbed({ video }: { video: ShortVideo }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure>
+      <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink shadow-soft ring-1 ring-foreground/5">
+        {playing ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&rel=0`}
+            title={video.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button type="button" onClick={() => setPlaying(true)} aria-label={`Play: ${video.title}`} className="group absolute inset-0 h-full w-full">
+            <img src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+            <span className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
+            <span className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-lime text-ink shadow-lime transition-transform duration-300 group-hover:scale-110">
+              <Play className="ml-1 h-6 w-6 fill-current" />
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-3">
+        <p className="font-display text-base font-semibold leading-snug tracking-tight">{video.title}</p>
+        <p className="mt-0.5 text-sm text-muted-foreground">{video.client}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
+export function ShortsGrid({ videos, className }: { videos: ShortVideo[]; className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-2 gap-5 md:grid-cols-3", className)}>
+      {videos.map((v, i) => (
+        <Reveal key={v.id} delay={(i % 3) * 80}>
+          <ShortEmbed video={v} />
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+/** Branding boards shown whole (no cropping), since they mix wide and tall layouts. */
+export function BrandingGrid({ images, className }: { images: GalleryImage[]; className?: string }) {
+  return (
+    <div className={cn("grid gap-4 sm:grid-cols-2", className)}>
+      {images.map((img, i) => (
+        <Reveal key={img.src} delay={(i % 2) * 80}>
+          <a href={img.src} target="_blank" rel="noreferrer" className="group grid aspect-[4/3] place-items-center overflow-hidden rounded-2xl bg-muted shadow-soft ring-1 ring-foreground/5">
+            <img src={img.src} alt={img.alt} loading="lazy" className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.03]" />
+          </a>
+          <p className="mt-2 text-sm text-muted-foreground">{img.alt}</p>
         </Reveal>
       ))}
     </div>

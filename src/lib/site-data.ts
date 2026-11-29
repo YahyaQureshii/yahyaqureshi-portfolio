@@ -1,3 +1,13 @@
+import blcLogo from "@/assets/blc/logo.webp.asset.json";
+import blcThumb01 from "@/assets/blc/thumb-01-norm-aganorsa.webp.asset.json";
+import blcThumb02 from "@/assets/blc/thumb-02-norm-king.webp.asset.json";
+import blcThumb03 from "@/assets/blc/thumb-03.webp.asset.json";
+import blcThumb04 from "@/assets/blc/thumb-04.webp.asset.json";
+import blcThumb05 from "@/assets/blc/thumb-05.webp.asset.json";
+import blcBrand01 from "@/assets/blc/brand-icon-humidor-band.webp.asset.json";
+import blcBrand02 from "@/assets/blc/brand-palette-moodboard-signage.webp.asset.json";
+import blcBrand03 from "@/assets/blc/brand-podcast-bg-wide.webp.asset.json";
+import blcBrand04 from "@/assets/blc/brand-podcast-bg-wide-vertical.webp.asset.json";
 import louisvilleLogo from "@/assets/louisville-podcast-logo.webp.asset.json";
 import lpsThumb01 from "@/assets/thumbnails/01-nichole-podcast-ep1.webp.asset.json";
 import lpsThumb02 from "@/assets/thumbnails/02-610-ep6.webp.asset.json";
@@ -14,7 +24,6 @@ import lpsThumb12 from "@/assets/thumbnails/12-claudia-ep36.webp.asset.json";
 import lpsThumb13 from "@/assets/thumbnails/13-claudia-ep37.webp.asset.json";
 import lpsThumb14 from "@/assets/thumbnails/14-live-healthy-ep31.webp.asset.json";
 import lpsThumb15 from "@/assets/thumbnails/15-caleb-davis-part2-aug28.webp.asset.json";
-import blindLabel from "@/assets/work-blind-label.jpg";
 import visionCore from "@/assets/work-vision-core.jpg";
 import rollzo from "@/assets/work-rollzo.jpg";
 import oravision from "@/assets/work-oravision.jpg";
@@ -102,6 +111,7 @@ export const SERVICES: Service[] = [
 ];
 
 export type GalleryImage = { src: string; alt: string };
+export type ShortVideo = { id: string; title: string; client: string };
 export type LongformVideo = { id: string; title: string; client: string };
 
 const LPS_THUMBNAILS: GalleryImage[] = [
@@ -128,6 +138,31 @@ const LPS_VIDEOS: LongformVideo[] = [
   { id: "A2ilae_DmvU", title: "Kyle Hume: How I Went Viral, Turned Down Labels, and Bet on Myself", client: "Louisville Podcast Studio" },
 ];
 
+const BLC = "Blind Label Cigar";
+const BLC_THUMBNAILS: GalleryImage[] = [
+  { src: blcThumb01.url, alt: "Blind Label Cigar thumbnail — Norm × Aganorsa episode 3" },
+  { src: blcThumb02.url, alt: "Blind Label Cigar thumbnail — Norm × King episode 1, part 2" },
+  { src: blcThumb03.url, alt: "Blind Label Cigar thumbnail 3" },
+  { src: blcThumb04.url, alt: "Blind Label Cigar thumbnail 4" },
+  { src: blcThumb05.url, alt: "Blind Label Cigar thumbnail 5" },
+];
+const BLC_VIDEOS: LongformVideo[] = [
+  { id: "06gI1Php3Uo", title: "The TRUTH the Cigar Industry Won't Tell You", client: BLC },
+  { id: "LLRgdYhB9Pc", title: "Are Cigars about to Get MORE Expensive?!", client: BLC },
+  { id: "cM5amqRKkPo", title: "The Psychology of Cigar Smokers", client: BLC },
+];
+const BLC_SHORTS: ShortVideo[] = [
+  { id: "vAFsFsl8A6M", title: "Schöelen Cigar's Success Story", client: BLC },
+  { id: "sYVUHhUWcSs", title: "The first lesson I learned about cigars...", client: BLC },
+  { id: "5yXaktLwfHU", title: "How big is the cigar community?", client: BLC },
+];
+const BLC_BRANDING: GalleryImage[] = [
+  { src: blcBrand01.url, alt: "Blind Label Cigar — icon breakdown, humidor and cigar band mockups" },
+  { src: blcBrand02.url, alt: "Blind Label Cigar — colour palette, mood board and storefront signage" },
+  { src: blcBrand03.url, alt: "Blind Label Cigar — 16:9 podcast background graphic" },
+  { src: blcBrand04.url, alt: "Blind Label Cigar — 16:9 and 9:16 podcast background graphic" },
+];
+
 export type Project = {
   slug: string;
   name: string;
@@ -142,6 +177,10 @@ export type Project = {
   gallery?: GalleryImage[];
   /** Long-form YouTube edits embedded on the case study page. */
   videos?: LongformVideo[];
+  /** YouTube Shorts embedded on the case study page. */
+  shorts?: ShortVideo[];
+  /** Branding boards and graphics shown on the case study page. */
+  branding?: GalleryImage[];
   featured?: boolean;
   overview: string;
   challenge: string;
@@ -174,8 +213,13 @@ export const PROJECTS: Project[] = [
     name: "Blind Label Cigar",
     category: "Podcast Video Editor + Short-Form Editor + Thumbnail Designer",
     description: "Long-form podcast editing, short-form repurposing and thumbnail design for a premium cigar brand.",
-    tags: ["Video", "Podcast", "Thumbnails"],
-    image: blindLabel,
+    tags: ["Video", "Podcast", "Thumbnails", "Branding"],
+    image: blcLogo.url,
+    imageFit: "contain",
+    gallery: BLC_THUMBNAILS,
+    videos: BLC_VIDEOS,
+    shorts: BLC_SHORTS,
+    branding: BLC_BRANDING,
     region: "International",
     featured: true,
     overview: "Podcast and short-form editing for Blind Label Cigar, matching the brand's premium, relaxed lounge atmosphere.",
@@ -429,3 +473,7 @@ export const SITE_DESCRIPTION =
 /** Every thumbnail and long-form edit across projects, for the Work page showcases. */
 export const ALL_THUMBNAILS: GalleryImage[] = PROJECTS.flatMap((p) => p.gallery ?? []);
 export const ALL_LONGFORM: LongformVideo[] = PROJECTS.flatMap((p) => p.videos ?? []);
+export const ALL_SHORTS: ShortVideo[] = PROJECTS.flatMap((p) => p.shorts ?? []);
+export const ALL_BRANDING: (GalleryImage & { project: string; slug: string })[] = PROJECTS.flatMap((p) =>
+  (p.branding ?? []).map((b) => ({ ...b, project: p.name, slug: p.slug })),
+);
