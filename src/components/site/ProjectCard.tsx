@@ -33,7 +33,7 @@ export function ProjectCard({ project, index, size = "md", className }: Props) {
       <div
         className={cn(
           "relative overflow-hidden rounded-3xl bg-muted shadow-soft ring-1 ring-foreground/5",
-          size === "lg" ? "aspect-[4/3] md:aspect-[16/11]" : "aspect-[4/3]",
+          "aspect-square",
         )}
       >
         <img
@@ -44,7 +44,7 @@ export function ProjectCard({ project, index, size = "md", className }: Props) {
           height={1104}
           className={cn(
             "h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]",
-            project.imageFit === "contain" ? "bg-ink object-contain p-10 md:p-14" : "object-cover",
+            project.imageFit === "contain" ? "bg-ink object-contain p-8 md:p-10" : "object-cover",
           )}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />

@@ -75,7 +75,7 @@ function CaseStudy() {
         <Reveal>
           <div className="overflow-hidden rounded-[2rem] shadow-lift">
             {project.imageFit === "contain" ? (
-              <div className="grid aspect-[16/9] place-items-center bg-ink p-8 md:aspect-[21/9]">
+              <div className="mx-auto grid aspect-square w-full max-w-3xl place-items-center bg-ink p-10 md:p-14">
                 <img src={project.image} alt={`${project.name} logo`} width={800} height={800} className="h-full w-auto object-contain" />
               </div>
             ) : (
