@@ -177,7 +177,6 @@ const BLC_BRANDING: GalleryImage[] = [
   { src: blcBrand04.url, alt: "Blind Label Cigar — 16:9 and 9:16 podcast background graphic" },
 ];
 
-const VC = "Vision Core Studio";
 const VC_THUMBNAILS: GalleryImage[] = [
   { src: vcComparison01.url, alt: "Vision Core Studio — Not My Order, before and after", layout: "board" },
   { src: vcComparison02.url, alt: "Vision Core Studio — IV Therapy, before and after", layout: "board" },
@@ -197,15 +196,6 @@ const VC_SOCIAL: GalleryImage[] = [
   { src: vcSocialReels.url, alt: "Vision Core Studio — Instagram reels grid", layout: "board" },
   { src: vcSocialPosts.url, alt: "Vision Core Studio — Instagram posts grid", layout: "board" },
 ];
-const VC_REELS: InstagramReel[] = [
-  { id: "DfiyTn0B4me", title: "Vision Core Studio — reel 01", client: VC, poster: vcCover.url },
-  { id: "Da-gGs4Mw8g", title: "Vision Core Studio — reel 02", client: VC, poster: vcCover.url },
-  { id: "DbboNQ8ByYP", title: "Vision Core Studio — reel 03", client: VC, poster: vcCover.url },
-  { id: "DbbYklTp5bN", title: "Vision Core Studio — reel 04", client: VC, poster: vcCover.url },
-  { id: "Da5auMdOHd7", title: "Vision Core Studio — reel 05", client: VC, poster: vcCover.url },
-  { id: "Da5WzglB-9e", title: "Vision Core Studio — reel 06", client: VC, poster: vcCover.url },
-];
-
 export type Project = {
   slug: string;
   name: string;
@@ -284,7 +274,6 @@ export const PROJECTS: Project[] = [
     gallery: VC_THUMBNAILS,
     branding: VC_BRANDING,
     social: VC_SOCIAL,
-    instagramReels: VC_REELS,
     region: "International",
     featured: true,
     overview: "A multi-disciplinary role for Vision Core Studio covering video, design and social media execution.",
