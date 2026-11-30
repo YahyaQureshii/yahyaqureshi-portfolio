@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { pillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/Reveal";
-import { BrandingGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
+import { BrandingGrid, InstagramReelsGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
 import { PROJECTS } from "@/lib/site-data";
 
 export const Route = createFileRoute("/work/$slug")({
@@ -141,7 +141,7 @@ function CaseStudy() {
             <Reveal>
               <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
                 <p className="font-display text-sm font-medium text-muted-foreground">
-                  06 — {project.gallery?.length ? "Thumbnails" : "Final Visuals"}
+                  06 — {project.gallery?.length ? (project.gallery.some((g) => g.layout === "board") ? "Before / After Thumbnails" : "Thumbnails") : "Final Visuals"}
                 </p>
                 {project.gallery?.length ? (
                   <ThumbnailGrid images={project.gallery} />
@@ -163,6 +163,18 @@ function CaseStudy() {
               <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
                 <p className="font-display text-sm font-medium text-muted-foreground">Short-form edits</p>
                 <ShortsGrid videos={project.shorts} />
+              </div>
+            ) : null}
+            {project.instagramReels?.length ? (
+              <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
+                <p className="font-display text-sm font-medium text-muted-foreground">Instagram reels</p>
+                <InstagramReelsGrid reels={project.instagramReels} />
+              </div>
+            ) : null}
+            {project.social?.length ? (
+              <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
+                <p className="font-display text-sm font-medium text-muted-foreground">Social media</p>
+                <ThumbnailGrid images={project.social} className="sm:grid-cols-3" />
               </div>
             ) : null}
             {project.branding?.length ? (

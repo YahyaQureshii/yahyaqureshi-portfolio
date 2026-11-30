@@ -4,8 +4,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
-import { BrandingGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
-import { ALL_BRANDING, ALL_LONGFORM, ALL_SHORTS, ALL_THUMBNAILS, PROJECTS } from "@/lib/site-data";
+import { BrandingGrid, InstagramReelsGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
+import { ALL_BRANDING, ALL_INSTAGRAM_REELS, ALL_LONGFORM, ALL_SOCIAL, ALL_SHORTS, ALL_THUMBNAILS, PROJECTS } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Selected Work | Yahya Qureshi — Design, Video, AI & Branding";
@@ -101,6 +101,15 @@ function WorkPage() {
         </section>
       ) : null}
 
+      {ALL_INSTAGRAM_REELS.length ? (
+        <section id="instagram-reels" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading eyebrow="Instagram" title={<>Instagram <span className="serif-accent font-normal">reels</span></>}>Short-form reels edited for brand social feeds.</SectionHeading>
+            <InstagramReelsGrid reels={ALL_INSTAGRAM_REELS} className="mt-14 lg:grid-cols-6" />
+          </div>
+        </section>
+      ) : null}
+
       {ALL_THUMBNAILS.length ? (
         <section id="thumbnails" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -108,6 +117,15 @@ function WorkPage() {
               Click-worthy podcast thumbnails designed as a consistent series for each show.
             </SectionHeading>
             <ThumbnailGrid images={ALL_THUMBNAILS} className="mt-14 lg:grid-cols-3" />
+          </div>
+        </section>
+      ) : null}
+
+      {ALL_SOCIAL.length ? (
+        <section id="social-media" className="scroll-mt-24 border-t border-foreground/10 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <SectionHeading eyebrow="Social media" title={<>Social media <span className="serif-accent font-normal">management</span></>}>Profile, reels and posts grids planned as one consistent feed.</SectionHeading>
+            <ThumbnailGrid images={ALL_SOCIAL} className="mt-14 sm:grid-cols-3" />
           </div>
         </section>
       ) : null}

@@ -35,3 +35,4 @@ use the editor.
 - Shared site chrome (header, footer CTA) is mounted in `src/routes/__root.tsx`; reusable sections live in `src/components/site/`.
 - The brand accent lives in the `--lime`/`--lime-deep` tokens in `src/styles.css`; change their values, not the names, so components keep working.
 - Real work samples (thumbnails, long-form YouTube edits) attach to a project via `gallery`/`videos` in `site-data.ts`; the Work page showcases aggregate them automatically.
+- Full-composition boards (before/after comparisons, Instagram grids, identity sheets) use `layout: "board"` so they display uncropped; Instagram reels use the `instagramReels` project field.
