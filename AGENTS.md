@@ -30,7 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- All portfolio content (projects, services, clients, contact) lives in `src/lib/site-data.ts`; pages render from it so copy changes happen in one place.
+- All portfolio content (projects, services, clients, logos, view headlines) lives in `src/lib/projects.json`; `src/lib/site-data.ts` only types and re-exports it so edits happen in one file.
+- Hidden views `/`, `/software`, `/tech`, `/academic` share `HomeView` and show projects by `view_type`; filter tabs derive from project tags.
 - Each top-level section (about, work, services, experience, crevant, contact) is its own route with its own head(); case studies render from `/work/$slug`.
 - Shared site chrome (header, footer CTA) is mounted in `src/routes/__root.tsx`; reusable sections live in `src/components/site/`.
 - The brand accent lives in the `--lime`/`--lime-deep` tokens in `src/styles.css`; change their values, not the names, so components keep working.

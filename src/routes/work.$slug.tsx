@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileText } from "lucide-react";
 import { pillButton } from "@/components/site/buttons";
 import { Reveal } from "@/components/site/Reveal";
 import { BrandingGrid, InstagramReelsGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
@@ -157,6 +157,31 @@ function CaseStudy() {
               <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
                 <p className="font-display text-sm font-medium text-muted-foreground">07 — Long-form edits</p>
                 <LongformGrid videos={project.videos} />
+              </div>
+            ) : null}
+            {project.mp4s?.length ? (
+              <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
+                <p className="font-display text-sm font-medium text-muted-foreground">Videos</p>
+                <div className="grid grid-cols-2 gap-5 md:grid-cols-3">
+                  {project.mp4s.map((v) => (
+                    <figure key={v.src}>
+                      <video src={v.src} controls playsInline preload="metadata" className="aspect-[9/16] w-full rounded-2xl bg-ink object-cover shadow-soft" />
+                      <figcaption className="mt-3 font-display text-base font-semibold">{v.title}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {project.pdfs?.length ? (
+              <div className="grid gap-4 border-t border-foreground/10 pt-8 md:grid-cols-[10rem_1fr]">
+                <p className="font-display text-sm font-medium text-muted-foreground">Documents</p>
+                <div className="flex flex-wrap gap-3">
+                  {project.pdfs.map((d) => (
+                    <a key={d.href} href={d.href} target="_blank" rel="noreferrer" className={pillButton({ variant: "outline" })}>
+                      <FileText className="h-4 w-4" /> {d.title}
+                    </a>
+                  ))}
+                </div>
               </div>
             ) : null}
             {project.shorts?.length ? (

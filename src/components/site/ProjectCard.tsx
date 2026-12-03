@@ -9,9 +9,11 @@ type Props = {
   index?: number;
   size?: "lg" | "md";
   className?: string;
+  /** Natural image height (masonry) so tall designs are never cropped. */
+  masonry?: boolean;
 };
 
-export function ProjectCard({ project, index, size = "md", className }: Props) {
+export function ProjectCard({ project, index, size = "md", className, masonry = false }: Props) {
   const ref = useRef<HTMLAnchorElement>(null);
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
 
@@ -33,7 +35,7 @@ export function ProjectCard({ project, index, size = "md", className }: Props) {
       <div
         className={cn(
           "relative overflow-hidden rounded-3xl bg-muted shadow-soft ring-1 ring-foreground/5",
-          "aspect-square",
+          (!masonry || project.imageFit === "contain") && "aspect-square",
         )}
       >
         <img
@@ -43,7 +45,8 @@ export function ProjectCard({ project, index, size = "md", className }: Props) {
           width={1600}
           height={1104}
           className={cn(
-            "h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]",
+            masonry && project.imageFit !== "contain" ? "h-auto w-full" : "h-full w-full",
+            "transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07]",
             project.imageFit === "contain" ? "bg-ink object-contain p-8 md:p-10" : "object-cover",
           )}
         />

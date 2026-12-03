@@ -11,10 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AcademicRouteImport } from './routes/academic'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CrevantRouteImport } from './routes/crevant'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SoftwareRouteImport } from './routes/software'
+import { Route as TechRouteImport } from './routes/tech'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 
@@ -26,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademicRoute = AcademicRouteImport.update({
+  id: '/academic',
+  path: '/academic',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -48,6 +56,16 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SoftwareRoute = SoftwareRouteImport.update({
+  id: '/software',
+  path: '/software',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TechRoute = TechRouteImport.update({
+  id: '/tech',
+  path: '/tech',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
@@ -62,20 +80,26 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/academic': typeof AcademicRoute
   '/contact': typeof ContactRoute
   '/crevant': typeof CrevantRoute
   '/experience': typeof ExperienceRoute
   '/services': typeof ServicesRoute
+  '/software': typeof SoftwareRoute
+  '/tech': typeof TechRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/academic': typeof AcademicRoute
   '/contact': typeof ContactRoute
   '/crevant': typeof CrevantRoute
   '/experience': typeof ExperienceRoute
   '/services': typeof ServicesRoute
+  '/software': typeof SoftwareRoute
+  '/tech': typeof TechRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work': typeof WorkIndexRoute
 }
@@ -83,10 +107,13 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/academic': typeof AcademicRoute
   '/contact': typeof ContactRoute
   '/crevant': typeof CrevantRoute
   '/experience': typeof ExperienceRoute
   '/services': typeof ServicesRoute
+  '/software': typeof SoftwareRoute
+  '/tech': typeof TechRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -95,30 +122,39 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/academic'
     | '/contact'
     | '/crevant'
     | '/experience'
     | '/services'
+    | '/software'
+    | '/tech'
     | '/work/$slug'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/academic'
     | '/contact'
     | '/crevant'
     | '/experience'
     | '/services'
+    | '/software'
+    | '/tech'
     | '/work/$slug'
     | '/work'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/academic'
     | '/contact'
     | '/crevant'
     | '/experience'
     | '/services'
+    | '/software'
+    | '/tech'
     | '/work/$slug'
     | '/work/'
   fileRoutesById: FileRoutesById
@@ -126,10 +162,13 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  AcademicRoute: typeof AcademicRoute
   ContactRoute: typeof ContactRoute
   CrevantRoute: typeof CrevantRoute
   ExperienceRoute: typeof ExperienceRoute
   ServicesRoute: typeof ServicesRoute
+  SoftwareRoute: typeof SoftwareRoute
+  TechRoute: typeof TechRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
@@ -148,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academic': {
+      id: '/academic'
+      path: '/academic'
+      fullPath: '/academic'
+      preLoaderRoute: typeof AcademicRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -178,6 +224,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/software': {
+      id: '/software'
+      path: '/software'
+      fullPath: '/software'
+      preLoaderRoute: typeof SoftwareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tech': {
+      id: '/tech'
+      path: '/tech'
+      fullPath: '/tech'
+      preLoaderRoute: typeof TechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/': {
       id: '/work/'
       path: '/work'
@@ -198,10 +258,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  AcademicRoute: AcademicRoute,
   ContactRoute: ContactRoute,
   CrevantRoute: CrevantRoute,
   ExperienceRoute: ExperienceRoute,
   ServicesRoute: ServicesRoute,
+  SoftwareRoute: SoftwareRoute,
+  TechRoute: TechRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkIndexRoute: WorkIndexRoute,
 }

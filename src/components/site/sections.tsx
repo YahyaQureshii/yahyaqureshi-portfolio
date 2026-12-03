@@ -8,6 +8,8 @@ import {
   PROCESS,
   SERVICES,
   SKILLS,
+  CLIENT_LOGOS,
+  MENTORSHIP,
 } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 import { pillButton } from "./buttons";
@@ -156,6 +158,42 @@ export function CrevantBlock() {
           </div>
         </div>
       </Reveal>
+    </section>
+  );
+}
+
+export function LogoMarquee() {
+  return (
+    <section aria-label="Client logos" className="relative z-20 bg-ink py-8">
+      <Marquee
+        items={CLIENT_LOGOS.map((l) => (
+          <img key={l.src} src={l.src} alt={l.name} loading="lazy" width={160} height={56} className="h-12 w-auto max-w-40 object-contain opacity-80 transition-opacity hover:opacity-100 md:h-14" />
+        ))}
+        separator={<span className="mx-10 inline-block h-2 w-2 rounded-full bg-lime md:mx-14" />}
+        duration={25}
+      />
+    </section>
+  );
+}
+
+export function MentorshipSection() {
+  return (
+    <section className="py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <Reveal>
+          <div className="grid gap-8 rounded-[2.5rem] bg-ink p-8 text-ink-foreground md:grid-cols-[1fr_auto] md:items-end md:p-14">
+            <div>
+              <p className="eyebrow text-ink-muted">/ Mentorship & Leadership</p>
+              <h2 className="mt-3 text-4xl font-semibold md:text-6xl">{MENTORSHIP.title}</h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {MENTORSHIP.points.map((pt) => (
+                <span key={pt} className="rounded-full bg-lime px-5 py-2.5 font-display text-lg font-semibold text-ink">{pt}</span>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+      </div>
     </section>
   );
 }

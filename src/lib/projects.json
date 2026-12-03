@@ -155,63 +155,63 @@
       "gallery": [
         {
           "src": "/__l5e/assets-v1/48eaf4cb-2efd-4723-90c1-153b5731b5a2/lps-nichole-podcast-ep1.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Nichole podcast episode 1"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Nichole podcast episode 1"
         },
         {
           "src": "/__l5e/assets-v1/b64bcfcc-02a6-4094-92bd-8fc70e5529f3/lps-610-ep6.webp",
-          "alt": "Louisville Podcast Studio thumbnail — 610 episode 6"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 610 episode 6"
         },
         {
           "src": "/__l5e/assets-v1/e862afbc-2309-4e73-9142-29ab37abd248/lps-thad-jay-avigdor.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Thad × Jay Avigdor"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Thad \u00d7 Jay Avigdor"
         },
         {
           "src": "/__l5e/assets-v1/37d73da8-5156-4357-8831-c8b00d6e194b/lps-cam-thad-ep3.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Cam × Thad episode 3"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Cam \u00d7 Thad episode 3"
         },
         {
           "src": "/__l5e/assets-v1/f108a532-1301-41c1-9308-be3384b39661/lps-caleb-davis-ep1-part2.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Caleb Davis episode 1, part 2"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Caleb Davis episode 1, part 2"
         },
         {
           "src": "/__l5e/assets-v1/e2d8d62b-6c8d-40ca-b094-632c67a6e4de/lps-blake-noe-ep2.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Blake Noe episode 2"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Blake Noe episode 2"
         },
         {
           "src": "/__l5e/assets-v1/39f153fc-426f-4831-bd08-cf70b849b8d6/lps-daniel-cobble-ep20.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Daniel Cobble episode 20"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Daniel Cobble episode 20"
         },
         {
           "src": "/__l5e/assets-v1/cdd885e2-e9a1-4caa-a069-82a75765ee72/lps-daniel-cobble-ep21.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Daniel Cobble episode 21"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Daniel Cobble episode 21"
         },
         {
           "src": "/__l5e/assets-v1/b230a6dc-5bfa-4404-acab-8c09f89d63cd/lps-dream-keys.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Dream Keys"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Dream Keys"
         },
         {
           "src": "/__l5e/assets-v1/159d9ea4-c96e-4eb1-a342-a652cbe1e89c/lps-funding-father-ep12.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Funding Father episode 12"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Funding Father episode 12"
         },
         {
           "src": "/__l5e/assets-v1/afdeab69-99dd-4067-a60b-b3748bd1629a/lps-margie-odm-ep2.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Margie ODM episode 2"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Margie ODM episode 2"
         },
         {
           "src": "/__l5e/assets-v1/9cc165a8-6951-4a87-9219-aeb1bb34a166/lps-claudia-ep36.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Claudia episode 36"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Claudia episode 36"
         },
         {
           "src": "/__l5e/assets-v1/adc5345e-7cd0-46e5-b4e4-09cfb8954a0f/lps-claudia-ep37.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Claudia episode 37"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Claudia episode 37"
         },
         {
           "src": "/__l5e/assets-v1/6d442d71-369e-4b99-a511-be3cf1a9a44b/lps-live-healthy-ep31.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Live Healthy episode 31"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Live Healthy episode 31"
         },
         {
           "src": "/__l5e/assets-v1/9233d500-496c-471e-9dba-745b3b5a7f46/lps-caleb-davis-part2-aug28.webp",
-          "alt": "Louisville Podcast Studio thumbnail — Caleb Davis part 2"
+          "alt": "Louisville Podcast Studio thumbnail \u2014 Caleb Davis part 2"
         }
       ],
       "videos": [
@@ -243,7 +243,9 @@
         "Social content",
         "Thumbnail design"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "blind-label-cigar",
@@ -261,11 +263,11 @@
       "gallery": [
         {
           "src": "/__l5e/assets-v1/ae844a29-e689-4a84-8af3-3ec22dc133f4/blc-thumb-01-norm-aganorsa.webp",
-          "alt": "Blind Label Cigar thumbnail — Norm × Aganorsa episode 3"
+          "alt": "Blind Label Cigar thumbnail \u2014 Norm \u00d7 Aganorsa episode 3"
         },
         {
           "src": "/__l5e/assets-v1/4a3656d1-75ab-4c79-8ff7-ea9e598f53ae/blc-thumb-02-norm-king.webp",
-          "alt": "Blind Label Cigar thumbnail — Norm × King episode 1, part 2"
+          "alt": "Blind Label Cigar thumbnail \u2014 Norm \u00d7 King episode 1, part 2"
         },
         {
           "src": "/__l5e/assets-v1/d3954b09-269e-48dd-ada6-f707eca3362d/blc-thumb-03.webp",
@@ -300,7 +302,7 @@
       "shorts": [
         {
           "id": "vAFsFsl8A6M",
-          "title": "Schöelen Cigar's Success Story",
+          "title": "Sch\u00f6elen Cigar's Success Story",
           "client": "Blind Label Cigar"
         },
         {
@@ -317,19 +319,19 @@
       "branding": [
         {
           "src": "/__l5e/assets-v1/287b24bd-2da7-4a45-8edd-62d36385065e/blc-brand-icon-humidor-band.webp",
-          "alt": "Blind Label Cigar — icon breakdown, humidor and cigar band mockups"
+          "alt": "Blind Label Cigar \u2014 icon breakdown, humidor and cigar band mockups"
         },
         {
           "src": "/__l5e/assets-v1/47b9fc55-12be-4003-89e2-f70b45ac8a43/blc-brand-palette-moodboard-signage.webp",
-          "alt": "Blind Label Cigar — colour palette, mood board and storefront signage"
+          "alt": "Blind Label Cigar \u2014 colour palette, mood board and storefront signage"
         },
         {
           "src": "/__l5e/assets-v1/2f9f8d3d-ff98-4ce9-a204-f988e84fe1f5/blc-brand-podcast-bg-wide.webp",
-          "alt": "Blind Label Cigar — 16:9 podcast background graphic"
+          "alt": "Blind Label Cigar \u2014 16:9 podcast background graphic"
         },
         {
           "src": "/__l5e/assets-v1/9d9d7175-ce14-4851-9ed9-50614d006ebb/blc-brand-podcast-bg-wide-vertical.webp",
-          "alt": "Blind Label Cigar — 16:9 and 9:16 podcast background graphic"
+          "alt": "Blind Label Cigar \u2014 16:9 and 9:16 podcast background graphic"
         }
       ],
       "region": "International",
@@ -343,7 +345,9 @@
         "Short-form clips",
         "Thumbnail design"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "vision-core-studio",
@@ -362,71 +366,71 @@
       "gallery": [
         {
           "src": "/__l5e/assets-v1/1835a52e-44f5-44d2-9e1a-e53a9053bbdb/vision-core-comparison-01.webp",
-          "alt": "Vision Core Studio — Not My Order, before and after",
+          "alt": "Vision Core Studio \u2014 Not My Order, before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/b80dce45-d76c-4b51-8edc-6d60cef8db6a/vision-core-comparison-02.webp",
-          "alt": "Vision Core Studio — IV Therapy, before and after",
+          "alt": "Vision Core Studio \u2014 IV Therapy, before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/36f3c104-4f77-4736-8708-e4ad8843026b/vision-core-comparison-03.webp",
-          "alt": "Vision Core Studio — The Secret to Consistent Leads, before and after",
+          "alt": "Vision Core Studio \u2014 The Secret to Consistent Leads, before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/637fc0d1-d8bc-4da2-a691-e0f09959592f/vision-core-comparison-04.webp",
-          "alt": "Vision Core Studio — AE Pro Reel Hacks, before and after",
+          "alt": "Vision Core Studio \u2014 AE Pro Reel Hacks, before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/f705b7f4-16e1-4cf7-a0bb-ac2471321625/vision-core-comparison-05.webp",
-          "alt": "Vision Core Studio — Minecraft — New Worlds, before and after",
+          "alt": "Vision Core Studio \u2014 Minecraft \u2014 New Worlds, before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/712cd67e-7e29-44dc-8cb1-0c2d36bbb64d/vision-core-comparison-06.webp",
-          "alt": "Vision Core Studio — The AI Revolution, before and after",
+          "alt": "Vision Core Studio \u2014 The AI Revolution, before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/857e974d-b40d-4161-bc4f-2678e39b67f5/vision-core-vertical-01.webp",
-          "alt": "Vision Core Studio — 3 Golden Rules, vertical before and after",
+          "alt": "Vision Core Studio \u2014 3 Golden Rules, vertical before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/3affd77b-d602-4c3b-87a7-240525c10389/vision-core-vertical-02.webp",
-          "alt": "Vision Core Studio — Dominate Your Industry, vertical before and after",
+          "alt": "Vision Core Studio \u2014 Dominate Your Industry, vertical before and after",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/df88cafd-4ee8-4030-b5e0-0b253b4749dc/vision-core-vertical-03.webp",
-          "alt": "Vision Core Studio — Wealth Is Achievable, vertical before and after",
+          "alt": "Vision Core Studio \u2014 Wealth Is Achievable, vertical before and after",
           "layout": "board"
         }
       ],
       "branding": [
         {
           "src": "/__l5e/assets-v1/1d2e4da2-954b-4031-8dda-0c8e0f62095f/vision-core-brand-identity.webp",
-          "alt": "Vision Core Studio — complete brand identity and logo creation process",
+          "alt": "Vision Core Studio \u2014 complete brand identity and logo creation process",
           "layout": "board"
         }
       ],
       "social": [
         {
           "src": "/__l5e/assets-v1/c22711f5-eae4-4f7b-b72b-92d3e0bd28b2/vision-core-social-profile.webp",
-          "alt": "Vision Core Studio — Instagram profile and overall grid",
+          "alt": "Vision Core Studio \u2014 Instagram profile and overall grid",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/c0adfcae-4527-415f-be2d-2fbd7ab6cdd3/vision-core-social-reels.webp",
-          "alt": "Vision Core Studio — Instagram reels grid",
+          "alt": "Vision Core Studio \u2014 Instagram reels grid",
           "layout": "board"
         },
         {
           "src": "/__l5e/assets-v1/efd3c21d-4dc7-42e8-bb2f-a398fb7a089f/vision-core-social-posts.webp",
-          "alt": "Vision Core Studio — Instagram posts grid",
+          "alt": "Vision Core Studio \u2014 Instagram posts grid",
           "layout": "board"
         }
       ],
@@ -442,7 +446,9 @@
         "Graphics & thumbnails",
         "Social media management"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "rollzo-restaurant",
@@ -468,7 +474,9 @@
         "Menus",
         "Social media design"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "oravision-ai",
@@ -493,7 +501,9 @@
         "App UI design",
         "Interface mockups"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "scent-in-city",
@@ -519,7 +529,9 @@
         "Product visuals",
         "Packaging"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "the-farmer-own-shop",
@@ -542,7 +554,9 @@
         "Packaging design",
         "Social media management"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "ghauri-tikka-bbq",
@@ -565,7 +579,9 @@
         "Menu design",
         "Social media design"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "buzzfit-gym",
@@ -588,7 +604,9 @@
         "Campaign graphics",
         "Short-form video"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "grapple-gears",
@@ -609,7 +627,9 @@
         "AI commercial creatives",
         "Ad concepts"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "tax-feeder-software",
@@ -630,7 +650,9 @@
         "Branding",
         "Graphic design"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
     },
     {
       "slug": "saaire",
@@ -651,7 +673,106 @@
         "AI advertising",
         "Campaign visuals"
       ],
-      "view_type": "creative"
+      "view_type": "creative",
+      "pdfs": [],
+      "mp4s": []
+    },
+    {
+      "slug": "bci-system",
+      "name": "BCI System",
+      "category": "Brain-Computer Interface Research",
+      "description": "A brain-computer interface system developed as academic research.",
+      "tags": [
+        "Research",
+        "BCI"
+      ],
+      "view_type": "academic",
+      "image": "/favicon.svg",
+      "imageFit": "contain",
+      "region": "Local",
+      "featured": true,
+      "overview": "A brain-computer interface system developed as academic research.",
+      "challenge": "Details coming soon.",
+      "approach": "Details coming soon.",
+      "execution": "Details coming soon.",
+      "deliverables": [
+        "BCI system"
+      ],
+      "pdfs": [],
+      "mp4s": []
+    },
+    {
+      "slug": "blockchain-certifications",
+      "name": "Blockchain Certifications",
+      "category": "Certifications",
+      "description": "Blockchain certifications earned alongside a BS in Computer Science (3.3 CGPA).",
+      "tags": [
+        "Certifications",
+        "Blockchain"
+      ],
+      "view_type": "academic",
+      "image": "/favicon.svg",
+      "imageFit": "contain",
+      "region": "Local",
+      "featured": true,
+      "overview": "Blockchain certifications earned alongside a BS in Computer Science (3.3 CGPA).",
+      "challenge": "Details coming soon.",
+      "approach": "Details coming soon.",
+      "execution": "Details coming soon.",
+      "deliverables": [
+        "Blockchain certifications",
+        "3.3 CGPA"
+      ],
+      "pdfs": [],
+      "mp4s": []
+    },
+    {
+      "slug": "crevant-power-bi-dashboard",
+      "name": "CREVANT Power BI Dashboard",
+      "category": "Data Analysis + Power BI",
+      "description": "A Power BI dashboard built for CREVANT studio data.",
+      "tags": [
+        "Data",
+        "Power BI"
+      ],
+      "view_type": "tech",
+      "image": "/favicon.svg",
+      "imageFit": "contain",
+      "region": "Local",
+      "featured": true,
+      "overview": "A Power BI dashboard built for CREVANT studio data.",
+      "challenge": "Details coming soon.",
+      "approach": "Details coming soon.",
+      "execution": "Details coming soon.",
+      "deliverables": [
+        "Power BI dashboard"
+      ],
+      "pdfs": [],
+      "mp4s": []
+    },
+    {
+      "slug": "network-traffic-analyzer",
+      "name": "Network Traffic Analyzer",
+      "category": "Networking + Data Analysis",
+      "description": "A tool for analysing network traffic.",
+      "tags": [
+        "Networking",
+        "Data"
+      ],
+      "view_type": "tech",
+      "image": "/favicon.svg",
+      "imageFit": "contain",
+      "region": "Local",
+      "featured": true,
+      "overview": "A tool for analysing network traffic.",
+      "challenge": "Details coming soon.",
+      "approach": "Details coming soon.",
+      "execution": "Details coming soon.",
+      "deliverables": [
+        "Network traffic analyzer"
+      ],
+      "pdfs": [],
+      "mp4s": []
     }
   ],
   "international_clients": [
@@ -778,5 +899,40 @@
     }
   ],
   "site_title": "Yahya Qureshi | Creative Technologist, Designer & AI Creative Specialist",
-  "site_description": "Portfolio of Yahya Qureshi, Creative Technologist and founder of CREVANT specializing in graphic design, video editing, AI creatives, web development, motion graphics, branding, thumbnails, and social media."
+  "site_description": "Portfolio of Yahya Qureshi, Creative Technologist and founder of CREVANT specializing in graphic design, video editing, AI creatives, web development, motion graphics, branding, thumbnails, and social media.",
+  "client_logos": [
+    {
+      "name": "Louisville Podcast Studio",
+      "src": "/__l5e/assets-v1/7df6b978-e1fe-4edc-9704-063d68005bf4/louisville-podcast-logo.webp"
+    },
+    {
+      "name": "Blind Label Cigar",
+      "src": "/__l5e/assets-v1/94c60876-c4b6-44ba-a09a-d9cde2bf74fb/blc-logo.webp"
+    },
+    {
+      "name": "Vision Core Studio",
+      "src": "/__l5e/assets-v1/29793e8e-811c-4e92-ba5b-062b145c08f8/vision-core-cover.webp"
+    }
+  ],
+  "views": {
+    "creative": {
+      "headline": "Creative Technologist"
+    },
+    "software": {
+      "headline": "Software Engineer & AI Developer"
+    },
+    "tech": {
+      "headline": "Network Specialist & Data Analyst"
+    },
+    "academic": {
+      "headline": "CS Graduate & BCI Researcher"
+    }
+  },
+  "mentorship": {
+    "title": "CREVANT Creators",
+    "points": [
+      "1+ years experience",
+      "3 graduated batches"
+    ]
+  }
 }

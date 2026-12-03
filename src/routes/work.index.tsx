@@ -5,7 +5,7 @@ import { ProjectCard } from "@/components/site/ProjectCard";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { BrandingGrid, InstagramReelsGrid, LongformGrid, ShortsGrid, ThumbnailGrid } from "@/components/site/Showcase";
-import { ALL_BRANDING, ALL_INSTAGRAM_REELS, ALL_LONGFORM, ALL_SOCIAL, ALL_SHORTS, ALL_THUMBNAILS, PROJECTS } from "@/lib/site-data";
+import { ALL_BRANDING, ALL_INSTAGRAM_REELS, ALL_LONGFORM, ALL_SOCIAL, ALL_SHORTS, ALL_THUMBNAILS, categoriesFor, projectsForView } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const TITLE = "Selected Work | Yahya Qureshi — Design, Video, AI & Branding";
@@ -27,7 +27,8 @@ export const Route = createFileRoute("/work/")({
   component: WorkPage,
 });
 
-const FILTERS = ["All", "Video", "Branding", "AI", "Social", "Web", "UI/UX", "Packaging", "Thumbnails"];
+const PROJECTS = projectsForView("creative");
+const FILTERS = categoriesFor(PROJECTS);
 
 function WorkPage() {
   const [filter, setFilter] = useState("All");
@@ -68,10 +69,10 @@ function WorkPage() {
               </button>
             ))}
           </div>
-          <div className="grid gap-x-8 gap-y-14 md:grid-cols-2">
+          <div className="columns-1 gap-8 md:columns-2">
             {list.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 2) * 120} className={i % 2 === 1 ? "md:mt-20" : ""}>
-                <ProjectCard project={p} index={PROJECTS.indexOf(p)} />
+              <Reveal key={p.slug} delay={(i % 2) * 120} className="mb-14 break-inside-avoid">
+                <ProjectCard project={p} index={PROJECTS.indexOf(p)} masonry />
               </Reveal>
             ))}
           </div>
